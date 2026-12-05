@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2028 海外本科选校可筛选对比表（Edexcel A-Level 交互/游戏/视传）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --card-border: #334155;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #0f172a;
+        --secondary-foreground: #e2e8f0;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background-color: var(--card);
+    }
+    thead .sticky-col {
+      z-index: 20;
+      background-color: var(--secondary);
+    }
+    tr:hover .sticky-col {
+      background-color: var(--secondary);
+    }
+    .pre-line {
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
+  <div class="max-w-[1680px] mx-auto space-y-4 min-w-0">
+
+    <!-- Header Banner -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">
+            2028 海外本科选校对比表（Edexcel A-Level：中文 · 数学 · 平面设计 9GC0 · 摄影 9PY0）
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            基准口径：2027 Entry 官网最新招生政策 &amp; QS 2026 世界大学排名 ｜ 目标方向：交互媒体 / 游戏设计 / 平面与视觉传达（已剔除纯艺与建筑，保留原单待排雷项目作对照）
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./2028海外本科选校对比表_ALevel交互游戏视传.xlsx" download class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+            下载 Excel 原表
+          </a>
+          <button id="exportCsvBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+            导出当前筛选 CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Navigation Tabs -->
+      <div class="flex items-center gap-2 border-t border-[var(--card-border)] pt-3 overflow-x-auto whitespace-nowrap">
+        <button data-tab="table" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+          选校对比总表（冲 / 稳 / 保 可筛选）
+        </button>
+        <button data-tab="audit" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
+          四大核心核查结论 &amp; 16岁选科决策建议
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: FILTERABLE COMPARISON TABLE -->
+    <div id="tab-table" class="space-y-4">
+
+      <!-- Filter Controls Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+        <!-- Primary Row: Tier Pills + Search + Mobile More Filters Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5" id="tierPills">
+            <button data-tier="ALL" class="tier-pill px-3 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">全部 (35)</button>
+            <button data-tier="冲" class="tier-pill px-3 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">冲刺 Reach (14)</button>
+            <button data-tier="稳" class="tier-pill px-3 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">稳妥 Match (11)</button>
+            <button data-tier="保" class="tier-pill px-3 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">保底 Safety (10)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end min-w-[220px]">
+            <input id="searchInput" type="text" placeholder="搜索学校、专业、代码、城市、关键词..."
+              class="w-full sm:w-64 px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <button id="toggleFiltersBtn" class="sm:hidden px-2.5 py-1.5 rounded-lg text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+              高级筛选 ▾
+            </button>
+            <button id="resetBtn" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80 border border-[var(--border)] cursor-pointer">
+              重置
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Multi-Dimensional Filters -->
+        <div id="secondaryFilters" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-2.5 pt-2 border-t border-[var(--card-border)] text-xs">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">国家 / 地区</span>
+            <select id="filterRegion" class="w-full px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="ALL">全部地区</option>
+              <option value="英国">英国 (UK)</option>
+              <option value="中国香港">中国香港 (HK)</option>
+              <option value="澳大利亚">澳大利亚 (AU)</option>
+              <option value="新加坡">新加坡 (SG)</option>
+              <option value="美国">美国 (US)</option>
+              <option value="中国澳门">中国澳门 (MO)</option>
+            </select>
+          </label>
+
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">专业方向</span>
+            <select id="filterDirection" class="w-full px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="ALL">全部方向</option>
+              <option value="交互媒体/UX">交互媒体 / UX</option>
+              <option value="游戏设计">游戏设计</option>
+              <option value="平面/视觉传达">平面 / 视觉传达</option>
+              <option value="跨学科/创新媒体">跨学科 / 创新媒体</option>
+              <option value="原单排雷对照">原单排雷对照</option>
+            </select>
+          </label>
+
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">名单来源</span>
+            <select id="filterSource" class="w-full px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="ALL">全部（原单+补充）</option>
+              <option value="原单复核">原单复核院校</option>
+              <option value="新增补充">新增高匹配补充</option>
+            </select>
+          </label>
+
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">当前四科适配度</span>
+            <select id="filterFit" class="w-full px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="ALL">全部状态</option>
+              <option value="直接可申">直接可申 (26)</option>
+              <option value="需防重叠/补条件">需防重叠/补条件 (5)</option>
+              <option value="资格/选科受限">资格/选科受限 (4)</option>
+            </select>
+          </label>
+
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">母语中文计入</span>
+            <select id="filterChinese" class="w-full px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="ALL">全部</option>
+              <option value="计入">计入录取</option>
+              <option value="不计入/弱势">不计入 / 权重极弱</option>
+            </select>
+          </label>
+
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">作品集要求</span>
+            <select id="filterPortfolio" class="w-full px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="ALL">全部</option>
+              <option value="强制要求">强制要求作品集</option>
+              <option value="免作品集/可选">免作品集 / 可选</option>
+            </select>
+          </label>
+
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">IELTS 在家考</span>
+            <select id="filterIeltsOnline" class="w-full px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="ALL">全部</option>
+              <option value="学校接受">学校层面接受</option>
+              <option value="不接受">明确不接受 / 签证禁令</option>
+            </select>
+          </label>
+
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">排序方式</span>
+            <select id="sortOrder" class="w-full px-2 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="tier_qs">按 冲→稳→保 + QS排名</option>
+              <option value="qs_asc">按 QS 2026 排名升序</option>
+              <option value="region">按 国家/地区 分组</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1">
+          <span id="resultCountText">当前显示 35 / 35 个本科项目（点击任意行可展开大字详情卡）</span>
+          <span>分层锚点假设：预估/实考目标 AAB–AAA + 针对性交互/游戏/视传作品集</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Tiered Tables Container -->
+      <div id="tablesContainer" class="space-y-5"></div>
+    </div>
+
+    <!-- TAB 2: 4 CORE VERIFICATION FINDINGS & STRATEGY -->
+    <div id="tab-audit" class="hidden space-y-4 text-xs sm:text-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Finding 1 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="font-bold text-sm text-[var(--foreground)]">① 母语中文 A-Level (9CN0) 是否计入录取三门？</div>
+          <ul class="space-y-1.5 text-xs leading-relaxed text-[var(--foreground)] list-disc pl-4">
+            <li><strong>明确排除（不计入 3 门最低门槛）：</strong><strong>香港大学 (HKU)</strong>、<strong>帝国理工 (Imperial)</strong>、<strong>澳门大学</strong>（国际生通道，且内地非高考生已停招）；<strong>香港理工大学</strong>在评定入学奖学金时亦明确排除中文。</li>
+            <li><strong>官网白纸黑字同等计入：</strong><strong>KCL</strong>（明文所有现代语言无论是否母语均可用于录取）、<strong>布里斯托</strong>（明文同等对待）、<strong>华威</strong>（明文接受，但要求必须在常规两年周期内同步修完，<strong>严禁高一提前单独结算 cash-in！</strong>）、<strong>爱丁堡</strong>、<strong>金斯顿</strong>；<strong>UCL、利兹、南安普顿、伦艺 UAL、澳洲八大（悉大/墨大/UNSW/蒙纳士）</strong>均正常计入。</li>
+            <li><strong>虽未禁计但综合评估权重弱：</strong><strong>港科大 (HKUST)</strong>、<strong>新国立 (NUS)</strong> 及美国顶尖综大（UCLA/CMU/NYU/USC）在审阅母语者学术严谨度时对中文赋权很低。</li>
+          </ul>
+        </div>
+
+        <!-- Finding 2 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="font-bold text-sm text-[var(--foreground)]">② 摄影 A-Level (9PY0) 认可度 &amp;「平面+摄影」重叠风险</div>
+          <ul class="space-y-1.5 text-xs leading-relaxed text-[var(--foreground)] list-disc pl-4">
+            <li><strong>单门摄影认可度：</strong>全部目标综合大学均<strong>接受</strong>单门摄影 A-Level（UCL 受欢迎列表、KCL 创意必选列表、布大、爱大、华威、利兹、南安普顿、港四校、澳洲八大、美本均认可）。</li>
+            <li><strong>真正的结构性隐患在于同时选修「平面 9GC0 + 摄影 9PY0」：</strong>两者虽有不同的英国教育部折扣代码（9GC0 为 <code>3550</code>，9PY0 为 <code>3570</code>，在 UCAS Tariff 中独立计两门分），但同属 <em>Pearson Edexcel GCE Art &amp; Design</em> 母大纲下的两个分支：
+              <br/>• <strong>明文双认无忧：</strong><strong>爱丁堡</strong>（明文报读艺术设计学位允许多个分支）、<strong>布里斯托</strong>（明文最多认 2 门艺术设计）、<strong>伦艺 CSM/LCC、Goldsmiths、金斯顿、美本艺术院系</strong>。
+              <br/>• <strong>靠中文绕开重叠：</strong><strong>UCL、KCL、华威、利兹、南安普顿、澳洲各校</strong>因接受「数学+中文+1门艺术」凑齐 3 门不同学科，不依赖双艺术同时凑数。
+              <br/>• <strong>高危卡壳区：</strong><strong>港大 HKU</strong>（剔除中文后仅剩数学+平面+摄影，若合并算 1 门则不足 3 门直接拒录）、<strong>NUS &amp; NTU</strong>（强制要求 4 门独立科目，若双艺术合并即跌至 3 门丧失资格）。</li>
+          </ul>
+        </div>
+
+        <!-- Finding 3 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="font-bold text-sm text-[var(--foreground)]">③ IELTS 是否接受在家考（IELTS Online）与深圳实操方案</div>
+          <ul class="space-y-1.5 text-xs leading-relaxed text-[var(--foreground)] list-disc pl-4">
+            <li><strong>深圳考生现实前提：</strong>IELTS Online 在<strong>中国大陆境内根本不开放报名与开考</strong>（官方封锁大陆 IP 与居住地）。</li>
+            <li><strong>院校与签证禁令分裂：</strong>
+              <br/>• <strong>全线拒收：</strong><strong>香港四校（港大/科大/理大/城大）</strong>、<strong>新加坡（NUS/NTU）</strong>、<strong>澳大利亚所有大学及澳洲内政部 500 学生签证</strong>、英国<strong>华威 / 利兹 / Goldsmiths</strong>、美国<strong>NYU / Parsons</strong> 均明确<strong>不接受</strong> IELTS Online。
+              <br/>• <strong>伦艺 UAL 签证锁：</strong>UAL 明文规定凡需申请英国学生签证（Student Visa）的国际生<strong>不接受</strong> IELTS Online。
+              <br/>• <strong>部分英美校接受：</strong>仅 UCL、帝国理工、KCL、布大、爱大、南安普顿、CMU 等在直录层面接受（且除布大、利兹、南安普顿外，绝大多数名校<strong>不接受单科重考 OSR</strong>）。</li>
+            <li><strong>唯一零废票方案：</strong>直接在深圳或香港线下考点报考 <strong>IELTS for UKVI (Academic) 线下机考</strong>（目标单次总分 ≥ 7.0，写作 ≥ 7.0/6.5，其余 ≥ 6.5），100% 通吃全球所有目标校直录、语言班及伦艺预科签证！</li>
+          </ul>
+        </div>
+
+        <!-- Finding 4 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="font-bold text-sm text-[var(--foreground)]">④ 2027 Entry 六大最新变动排雷（避免过期信息踩坑）</div>
+          <ul class="space-y-1.5 text-xs leading-relaxed text-[var(--foreground)] list-disc pl-4">
+            <li><strong>澳门大学保底失效：</strong>自 2025/26 起延续至 2027/28，澳门大学（及澳科大、澳理工等）<strong>全面暂停招收中国内地户籍非高考本科生</strong>！内地籍 A-Level 学生无法申澳大，且澳大无本科设计专业。</li>
+            <li><strong>港科大专业更名与理化锁：</strong>原 ISD 更名为 <code>BSc in Innovation, Design and Technology (IDT)</code>，硬性要求<strong>数学 + 理化生/CS/D&amp;T 五选一</strong>，当前四科无法申 IDT（仅可申 IIM 跨学科自选）。</li>
+            <li><strong>伦艺 LCC 交互专业合并：</strong>原 UX Design 与 Interaction Design Arts 均已停招，合并为全新的 <strong><code>BA (Hons) Interaction Design (W281)</code></strong>。</li>
+            <li><strong>港大文创设独立代码：</strong><code>BA in Global Creative Industries</code> 新增独立直录代码 <strong><code>6274</code></strong>（下设游戏与数字文化、影视XR与交互媒体方向）。</li>
+            <li><strong>UCLA 专业一拆三：</strong>自 2027 秋起原 DMA 拆分为 <code>BA Design</code>、<code>BA Games</code>、<code>BA Computational Art</code>（须核查深圳 G9–12 成绩单是否满 4 年英语与几何学分）。</li>
+            <li><strong>新加坡强制 Gap 1 年 vs UNSW 9月无缝入学：</strong>Edexcel 6 月考季 8 月中旬出分，晚于 NUS/NTU 7 月截止线，2028 毕业只能申 2029.08 入学；而澳洲 <strong>UNSW 设 9 月 Term 3 入学季</strong>，可 2028.09 无缝入读！</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Strategic Subject Tweak Advice -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+        <div class="font-bold text-sm text-[var(--foreground)]">16 岁窗口期关键选科优化建议（2028 入学仍来得及微调）</div>
+        <p class="text-xs leading-relaxed text-[var(--foreground)]">
+          若维持现状<strong>「中文 + 数学 + 平面 9GC0 + 摄影 9PY0」</strong>：主攻<strong>英国（UCL P300/GL00、KCL、爱丁堡、布里斯托、华威、伦艺 LCC、利兹、南安普顿）+ 香港（理大、城大）+ 澳洲（墨大、UNSW、悉大交互）+ 美国（NYU、USC、Parsons）</strong>完全畅通，但务必<strong>在 2028 年 6 月同一考季统一结算全部科目</strong>（不要提前结算中文）。<br/>
+          若希望同时解锁<strong>港大 (HKU) 稳妥资格、港科大 IDT 创新设计与科技、以及提升美本顶尖综大竞争力</strong>：强烈建议评估将<strong>「中文」或「摄影」其中一门替换为「计算机科学 (Computer Science) / 物理 / 经济 / 心理」</strong>（摄影作品仍可完全放进作品集，无需靠考摄影 A-Level 证明！）。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal for Comfortable Reading on Any Screen -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/60 p-3 sm:p-6 overflow-y-auto flex items-start justify-center">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-3xl w-full p-4 sm:p-6 space-y-4 my-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+        <div id="modalHeader" class="space-y-1"></div>
+        <button id="closeModalBtn" class="px-2.5 py-1 rounded-md text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">关闭 ✕</button>
+      </div>
+      <div id="modalBody" class="space-y-3 text-xs leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    const SCHOOLS = [
+      {
+        "id": "uk-imperial-meng",
+        "tier": "冲",
+        "fitStatus": "资格/选科受限",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "帝国理工学院\nImperial College London",
+        "qs2026": "#2",
+        "qsNum": 2,
+        "city": "伦敦 (South Kensington)",
+        "duration": "4年（MEng 本硕连读，含第3年6个月带薪实习）",
+        "major": "MEng Design Engineering (28G3)\n设计工程工学硕士（本硕连读）",
+        "directions": ["跨学科/创新媒体", "原单排雷对照"],
+        "alevel": "典型条件：A*AA（数学必为 A*；部分面试后提至 A*A*A，不接受 4 门 AAAA 替代）。\n【官网仅公布典型条件，无公开实际分布】（官方统计 2024–25 季 707 申录 97 人，申录比 7.3:1）。",
+        "prereq": "• 必含：A-Level 数学（必考 A*）\n• 强偏好：高数、物理、D&T、计算机、艺术\n• 必考笔试：ESAT（Mathematics 1 + Mathematics 2 模块）\n• GCSE：仅核查英语，不卡其他 GCSE 成绩",
+        "portfolio": "• 作品集：非 UCAS 必交，但强烈建议在网面末尾用 2 分钟屏幕共享展示工程/设计原型（严禁未声明的生成式 AI）\n• 面试：必须（通过 ESAT 初筛后进行 20 分钟 Teams 技术与数学解题面试）",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 6.5（单项 ≥ 6.0，Standard 档）\n• 在家考：学校接受 IELTS Academic Online\n• 单科重考 (OSR)：不接受（须单次考出）",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "不计入/弱势",
+        "subjectAudit": "• 中文：❌ 不计入（院系政策排除母语 A-Level，且仅指定最相关的 3 门发条件）\n• 数学：✅ 计入（核心必修，须达 A*）\n• 平面(9GC0)：⚠️ 计入艺术类，但与摄影高度同源\n• 摄影(9PY0)：⚠️ 剔除中文后剩「数学+平面+摄影」，两门同属 Art & Design 伞下背书且无物理/高数/D&T/CS 支撑，需发邮件确认是否认作两门独立科目，实际工程竞争力极弱",
+        "notes": "1. 该专业本质为硬核机械/电子/计算工程设计（Dyson 学院），偏离用户“不要工程设计类”初衷；\n2. 2027 入学 UCAS 代码已更新为 28G3，且强制要求报考 ESAT 数学 1 & 2。"
+      },
+      {
+        "id": "sg-nus-did",
+        "tier": "冲",
+        "fitStatus": "资格/选科受限",
+        "source": "新增补充",
+        "region": "新加坡",
+        "school": "新加坡国立大学\nNational University of Singapore (NUS)",
+        "qs2026": "#8",
+        "qsNum": 8,
+        "city": "新加坡",
+        "duration": "4年（荣誉学士）",
+        "major": "BA (Hons) in Industrial Design (DID) / BSocSc (Hons) Communications & New Media (CNM)\n工业设计荣誉文学士（含交互/UIUX/服务设计） / 传播与新媒体荣誉社会科学学士",
+        "directions": ["交互媒体/UX", "平面/视觉传达"],
+        "alevel": "实际录取水平：国际 A-Level 实考成绩通常需 4 门 A*A*AA–A*A*A*A*（官网要求至少提交 4 门高级 A-Level 实考成绩，不接受预估分直接当季入学）。",
+        "prereq": "• DID 必含：数学、物理、经济或艺术任一门及格（数学已满足）\n• 整体重学术广度：NUS 极看重传统学术型科目（数理经人文），仅 1 门数学配母语中文+双艺术竞争力显著偏弱",
+        "portfolio": "• DID：初筛入围后须参加现场/在线设计能力测试（Aptitude Design Test）及面试，强烈建议携带作品集\n• CNM：无需作品集",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.5（阅读 ≥ 6.5 且写作 ≥ 6.5）\n• 在家考：❌ 不接受 IELTS Online / Indicator",
+        "ieltsOnline": "不接受",
+        "chineseCount": "不计入/弱势",
+        "subjectAudit": "• 中文：⚠️ 虽未明文禁止，但作为母语对学术竞争力几乎无加成\n• 数学：✅ 计入（满足 DID 先修门槛）\n• 平面(9GC0) + 摄影(9PY0)：❌ 极高重叠核减风险！NUS 强制要求至少 4 门不同 A-Level，若同根 Art & Design 两门背书被合并算作 1 门，总门数跌至 3 门将直接丧失申请资格",
+        "notes": "【强制 Gap 一年预警】9CN0/9GC0/9PY0 仅在 5–6 月开考、8 月中旬放榜，晚于 NUS 7 月底实考成绩截止日！2028 年 6 月考完无法入读 2028 年 8 月秋季学期，最早只能申 2029 年 8 月入学。"
+      },
+      {
+        "id": "uk-ucl-media",
+        "tier": "冲",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "伦敦大学学院\nUCL (University College London)",
+        "qs2026": "#9",
+        "qsNum": 9,
+        "city": "伦敦 (UCL East & Bloomsbury)",
+        "duration": "3年",
+        "major": "BA Media (P300)\n传媒学文学士（含交互媒体、数字游戏、动态影像制作与批判研究）",
+        "directions": ["交互媒体/UX", "游戏设计", "跨学科/创新媒体"],
+        "alevel": "典型条件：AAB（Access UCL Contextual 为 ABB/BBB）。\n【官网仅公布典型条件，无公开实际分布】。",
+        "prereq": "• A-Level：无强制必选科目，偏好艺术人文或计算机；须至少 2 门来自 UCL Preferred List（数学、中文、艺术设计均在列）\n• GCSE：英语语言与数学须达 C / 4（或同等学历）",
+        "portfolio": "• 作品集：强制要求（UCAS 递交后上传单一 PDF ≤450MB 或个人网站，最多 6 个项目，展示数字媒体/游戏/动态影像及研究过程）\n• 面试：无面试",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 7.0（单项 ≥ 6.5，UCL Level 2）\n• 在家考：学校接受 IELTS Academic Online\n• 单科重考 (OSR)：不接受",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入（在 UCL 受欢迎科目列表中，可计入 3 门）\n• 数学：✅ 计入（核心学术科）\n• 平面(9GC0)：✅ 计入（UCL Preferred List 列明 Art & Design）\n• 摄影(9PY0)：✅ 计入（Preferred List 单列 Photography；因已有数学+中文+平面 3 门独立科目，不依赖双艺术同时凑数）",
+        "notes": "1. 已按要求剔除 Bartlett 建筑及归属 Slade 纯艺学院的 BA Art and Technology (W102)；\n2. 另注意 UCL BA Creative Arts & Humanities (W800, AAA) 强制要求 1 门英语写作类人文社科，当前选科有拒录风险，不建议报 W800，主攻 P300 最契合。"
+      },
+      {
+        "id": "uk-ucl-ids",
+        "tier": "冲",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "伦敦大学学院\nUCL (University College London)",
+        "qs2026": "#9",
+        "qsNum": 9,
+        "city": "伦敦 (UCL East)",
+        "duration": "3年",
+        "major": "BSc Information, Data and Society (GL00)\n信息、数据与社会理学士（原 Information in Society，含交互/Web/人机信息系统）",
+        "directions": ["交互媒体/UX", "跨学科/创新媒体"],
+        "alevel": "典型条件：ABB（Contextual 为 BBB）。\n【官网仅公布典型条件，无公开实际分布】。",
+        "prereq": "• A-Level：无特定必选科目（至少 2 门在 UCL Preferred List，数学+中文+平面已满足）\n• GCSE：英语语言与数学须达 C / 4",
+        "portfolio": "• 作品集：不需要\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 7.0（单项 ≥ 6.5，UCL Level 2）\n• 在家考：学校接受 IELTS Academic Online\n• 单科重考 (OSR)：不接受",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入\n• 数学：✅ 计入（契合理学士数据模块）\n• 平面(9GC0)：✅ 计入\n• 摄影(9PY0)：✅ 作为第 4 门辅助（靠数学+中文+平面已稳凑 3 门）",
+        "notes": "UCL 东校区交叉学科低门槛潜力专业（Typical 仅 ABB 且免作品集），融合交互网页开发、数据分析与数字社会治理，但需注意雅思须达 7.0(6.5)。"
+      },
+      {
+        "id": "hk-hku-designplus",
+        "tier": "冲",
+        "fitStatus": "需防重叠/补条件",
+        "source": "原单复核",
+        "region": "中国香港",
+        "school": "香港大学\nThe University of Hong Kong (HKU)",
+        "qs2026": "#11",
+        "qsNum": 11,
+        "city": "香港",
+        "duration": "4年",
+        "major": "BASc(Design+) — Bachelor of Arts and Sciences in Design+ (6236 / JS6236)\n文理学士（设计+）（跨学科创新与设计思维旗舰项目）",
+        "directions": ["交互媒体/UX", "跨学科/创新媒体"],
+        "alevel": "实际录取水平：内地 Non-JUPAS 实际获录通常达 A*A*A–3A*（作品集与面试极优者偶见 A*AA；官网最低门槛为不含中英文的 3 门 A-Level，官方公布 Expected Lower Boundary 为 A*AA）。",
+        "prereq": "• 强制要求至少 3 门非语言类（不含中文、英文、General Studies、Critical Thinking）A-Level\n• 无强制物理要求，但看重跨学科数理与创意结合",
+        "portfolio": "• 作品集：强制要求（网申系统上传电子创意作品集）\n• 面试：入围者须参加面试（通常在 1–2 月）",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.5（写作 ≥ 6.0 且口语 ≥ 6.0，须单次考出）\n• 在家考：❌ 不接受 IELTS Online / Indicator\n• 单科重考 (OSR)：不接受",
+        "ieltsOnline": "不接受",
+        "chineseCount": "不计入/弱势",
+        "subjectAudit": "• 中文：❌ 明确排除（HKU 官方明文规定 3 门最低门槛不含中英文语言科目）\n• 数学：✅ 计入（第 1 门有效科）\n• 平面(9GC0)：✅ 计入（第 2 门有效科）\n• 摄影(9PY0)：⚠️ 生死线风险！剔除中文后仅剩「数学+平面+摄影」刚好 3 门；平面与摄影同属 Edexcel GCE Art & Design 伞下分支，存在被港大认定内容重叠或学术广度不足的高风险",
+        "notes": "强烈建议：目前孩子仅 16 岁，若主攻港大，建议发邮件向 HKU Admissions 书面确认 9GC0+9PY0 是否算作 2 门独立非语言 AL，或用计算机/物理/经济替换中文（或加选第 5 门 AS/AL）。"
+      },
+      {
+        "id": "hk-hku-gcin",
+        "tier": "冲",
+        "fitStatus": "需防重叠/补条件",
+        "source": "原单复核",
+        "region": "中国香港",
+        "school": "香港大学\nThe University of Hong Kong (HKU)",
+        "qs2026": "#11",
+        "qsNum": 11,
+        "city": "香港",
+        "duration": "4年",
+        "major": "BA in Global Creative Industries [BA(GCIN)] (6274 / JS6274)\n全球创意产业文学士（归属 School of Future Media，含游戏与数字文化、影视XR与交互媒体等4方向）",
+        "directions": ["交互媒体/UX", "游戏设计", "跨学科/创新媒体"],
+        "alevel": "实际录取水平：内地 Non-JUPAS 纯学术竞争激烈，实际获录常在 A*A*A–3A*/4A*（官方公布 Expected Lower Boundary 为 A*AA，不含中文）。",
+        "prereq": "• 强制要求至少 3 门不含中文/英文语言的 A-Level 科目\n• 偏向人文社科与创意产业分析，无硬性理科门槛",
+        "portfolio": "• 作品集：非强制（以学术成绩与文书为主，可作为补充背景）\n• 面试：选择性面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 6.5（写作 ≥ 6.0 且口语 ≥ 6.0，须单次考出）\n• 在家考：❌ 不接受 IELTS Online / Indicator",
+        "ieltsOnline": "不接受",
+        "chineseCount": "不计入/弱势",
+        "subjectAudit": "• 中文：❌ 明确排除\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：⚠️ 高风险！剔除中文后仅剩「数学+两门实践艺术背书」，在无作品集加持的文学院/未来媒体学院学术选拔中，对比手握 3A*–4A* 经史哲理的内地生处于明显劣势",
+        "notes": "2026/27 重大更新：BA(GCIN) 已设独立直录代码 6274（不再只能先进 6054 文学院大类再分流），下设 Games, Play & Digital Cultures 与 Film, XR & Interactive Media 方向，非常贴合兴趣，但务必补强非中文第 3 门学术科。"
+      },
+      {
+        "id": "sg-ntu-adm",
+        "tier": "冲",
+        "fitStatus": "资格/选科受限",
+        "source": "新增补充",
+        "region": "新加坡",
+        "school": "南洋理工大学\nNanyang Technological University (NTU)",
+        "qs2026": "#12",
+        "qsNum": 12,
+        "city": "新加坡",
+        "duration": "4年（荣誉学士）",
+        "major": "BFA (Hons) in Art, Design and Media (ADM)\n艺术、设计与媒体荣誉美术学士（含动画与游戏艺术、传达设计与摄影实践、交互跨界设计等4大路径）",
+        "directions": ["交互媒体/UX", "游戏设计", "平面/视觉传达"],
+        "alevel": "实际录取水平：同一考季实考 4 门通常达 AABB–AAAA + 高规格命题作品集（官网明文拒收 8 月放榜的预估分申请，不发有条件 offer）。",
+        "prereq": "• 国际生硬性门槛：必须在【同一考季 Single Sitting】通过至少 4 门高级 A-Level（切勿把数学拆在 1 月/10 月单独提前 cash-in！）",
+        "portfolio": "• 作品集：强制且极严（严格禁止任何 AI 辅助作品！）\n  1) 15–20 页 PDF 作品集（或最多 3 段 ≤4 分钟视频/游戏交互原型）\n  2) 三项命题作业：① 60–120 秒一镜到底无剪辑自我介绍视频；② 创意命题项目；③ 纯手绘实景空间写生（严禁照相临摹）",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.5（写作 ≥ 6.5 且口语 ≥ 6.5，注意写作口语小分高！）\n• 在家考：❌ 不接受 IELTS Online（反倒接受线下雅思或 TOEFL Home 90[W25,S25]）",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 同一考季 6 月实考可计入 4 门之一\n• 数学：✅ 计入（须与其他 3 门在同一年 6 月合并合分/考出）\n• 平面(9GC0) + 摄影(9PY0)：⚠️ 核心重叠风险！若 NTU 招生办将同属 GCE Art & Design 的两门背书算作 1 门科目，则总门数不足 4 门直接失去资格，报考前必须向 NTU OAM 书面核实",
+        "notes": "【强制 Gap 一年】NTU 官网红字明文规定：凡 8 月才出实考成绩的 UK/International A-Level 考生不予受理当年 8 月入学申请（ADM 实考成绩截止为 7 月 15 日）。2028 年 6 月毕业最早只能申 2029 年 8 月入学。"
+      },
+      {
+        "id": "hk-hkust-idt",
+        "tier": "冲",
+        "fitStatus": "资格/选科受限",
+        "source": "原单复核",
+        "region": "中国香港",
+        "school": "香港科技大学\nThe Hong Kong University of Science and Technology (HKUST)",
+        "qs2026": "#44",
+        "qsNum": 44,
+        "city": "香港",
+        "duration": "4年",
+        "major": "BSc in Innovation, Design and Technology (IDT，原 ISD)\n理学士（创新设计与科技，跨学科学院 AIS）",
+        "directions": ["交互媒体/UX", "跨学科/创新媒体", "原单排雷对照"],
+        "alevel": "实际录取水平：内地 Non-JUPAS 实际获录常在 A*A*A–3A*（官方公布录取中位数区间 Mid-50% 为 AAA–3A* [144–168分]；官网最低门槛为 3 门及格）。",
+        "prereq": "• 【硬性卡死】必含高级 A-Level 数学 + 以下五选一高级科目：物理、化学、生物、计算机科学 (CS)、设计与技术 (D&T 9DT0)！\n• 平面设计(9GC0)与摄影(9PY0)均不能替代 D&T 或理化生/CS！",
+        "portfolio": "• 作品集：需提交设计与技术项目文档（Design & Technology Project）\n• 面试：强制要求参加个人面试 / 团队设计挑战赛",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（单次考出，无单项最低线；实际建议 6.5+）\n• 在家考：❌ 不接受 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "不计入/弱势",
+        "subjectAudit": "• 中文：⚠️ 虽未明文禁计最低门槛，但在港科大理工池几乎无权重\n• 数学：✅ 满足第一门必修\n• 平面(9GC0) & 摄影(9PY0)：❌ 均无法满足第二门「理化生/CS/D&T」硬性先修要求——当前四科组合直接无法申报 IDT！",
+        "notes": "2026/27 起原 ISD 正式更名为 BSc in Innovation, Design and Technology (IDT)。若想申该专业，必须在高一/AS 阶段增选或换选一门 A-Level 计算机 (CS)、物理或 D&T (9DT0)。"
+      },
+      {
+        "id": "hk-hkust-iim",
+        "tier": "冲",
+        "fitStatus": "需防重叠/补条件",
+        "source": "原单复核",
+        "region": "中国香港",
+        "school": "香港科技大学\nThe Hong Kong University of Science and Technology (HKUST)",
+        "qs2026": "#44",
+        "qsNum": 44,
+        "city": "香港",
+        "duration": "4年",
+        "major": "BSc in Individualized Interdisciplinary Major (IIM)\n理学士（跨学科自选主修，如自组“交互媒体与计算艺术”方向）",
+        "directions": ["交互媒体/UX", "游戏设计", "跨学科/创新媒体"],
+        "alevel": "实际录取水平：内地 Non-JUPAS 实际通常需 A*A*A–3A* + 极有说服力的跨学科课程方案（官方中位数区间 AAA–3A*）。",
+        "prereq": "• 无特定 A-Level 理科必选硬锁（技术上当前四科可递交申请）\n• 但自选课表若跨计算机/工程院系，各具体课程仍有先修门槛",
+        "portfolio": "• 强制提交：跨学科课程学习提案（Program Proposal, PP）+ 作品集佐证\n• 面试：入围者强制面试（重点拷问自建培养方案可行性）",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（单次考出）\n• 在家考：❌ 不接受 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "不计入/弱势",
+        "subjectAudit": "• 中文：⚠️ 竞争力极弱\n• 数学：✅ 计入核心科\n• 平面(9GC0) + 摄影(9PY0)：⚠️ 虽满足 3 门非中文及格门槛，但在港科大整体偏理工的选拔池中，仅 1 门数学配两门艺术背书获录难度极大",
+        "notes": "港科大唯一不卡理化生/CS 先修科的设计相关出口，招生名额极精简，仅适合目标极清晰、能写出完整四年跨院系选课计划书的申请者。"
+      },
+      {
+        "id": "us-ucla-dma",
+        "tier": "冲",
+        "fitStatus": "需防重叠/补条件",
+        "source": "新增补充",
+        "region": "美国",
+        "school": "加州大学洛杉矶分校\nUCLA",
+        "qs2026": "#46",
+        "qsNum": 46,
+        "city": "洛杉矶 (Los Angeles)",
+        "duration": "4年",
+        "major": "BA in Design / BA in Games / BA in Computational Art（原 BA Design | Media Arts 2027秋起拆分）\n设计文学士 / 游戏文学士 / 计算艺术文学士",
+        "directions": ["交互媒体/UX", "游戏设计", "平面/视觉传达"],
+        "alevel": "实际录取水平：DMA 系录取率仅约 3%–5%，获录者通常具备 ≥5 门优异 IGCSE + A-Level 预估 A*AA–A*A*A* + 顶尖前卫作品集（UC 体系严格 Test-Blind，完全不看 SAT/ACT）。",
+        "prereq": "• 【16岁必查 UC A-G 高中四年学分锁】：\n  1) Category B：须满 4 年高中英语（若高二高三脱产只读当前 4 门 AL 缺英语课，将直接不合规！须由深圳校方开具 G9–12 英语学分或补修 UC Scout）\n  2) Category C：须含几何学 Geometry（A-Level 数学不含欧氏几何，须靠 G9–10 IGCSE 数学覆盖）\n  3) 另须含 2 年实验科学 + 2 年历史社科（G9–10 成绩单覆盖）",
+        "portfolio": "• 作品集：强制要求（11月30日交 UC 主申请后，1月中旬经 SlideRoom 交 DMA 专项作品集；偏好实验性、概念性与批判性数字艺术，忌纯商业排版）\n• 面试：无面试",
+        "portfolioTag": "强制要求",
+        "ielts": "UC 最低 7.0，UCLA 实际建议 7.5+\n• 在家考：UC 指南目前接受，但强烈建议考线下",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 满足 UC 外语 (Category E) 要求，但对学术严谨度加分有限\n• 数学：✅ 计入核心定量科\n• 平面(9GC0) + 摄影(9PY0)：✅ 均满足 UC 视觉与表演艺术 (Category F) 及高级选修，高度契合艺术学院审查",
+        "notes": "【2027 Fall 最新变革】UCLA 传奇专业 Design | Media Arts 自 2027 秋季起正式拆分为 Design、Games、Computational Art 三个独立本科专业（正好赶上孩子 2028 入学）！务必现在核查深圳学校 G9–12 成绩单是否满足 UC A-G 四年英语与几何要求。"
+      },
+      {
+        "id": "us-cmu-bdes",
+        "tier": "冲",
+        "fitStatus": "需防重叠/补条件",
+        "source": "新增补充",
+        "region": "美国",
+        "school": "卡耐基梅隆大学\nCarnegie Mellon University (CMU)",
+        "qs2026": "#52",
+        "qsNum": 52,
+        "city": "匹兹堡 (Pittsburgh)",
+        "duration": "4年",
+        "major": "Bachelor of Design (BDes)（可修 IDeATe 游戏设计 / 交互媒体辅修）\n设计学士（含视觉传达、产品、环境及深度人机交互 UX 方向）",
+        "directions": ["交互媒体/UX", "游戏设计", "平面/视觉传达"],
+        "alevel": "实际录取水平：获录者通常达 AAA–A*A*A + 顶尖作品集（艺术学院 CFA 实行 Test-Optional 免交 SAT，不同于计算机学院）。",
+        "prereq": "• 【高中四年课程硬要求】CMU 设计学院明文要求高中阶段修满：4 年英语、2 年数学、2 年科学、2 年外语、6 门选修（务必确保深圳校内 G9–12 成绩单体现 4 年英语及 G9–10 两年科学课！）",
+        "portfolio": "• 作品集：强制要求（SlideRoom 提交 10–18 页展现 2D/3D/交互设计推导与系统思维的作品 + 强制录制 60–90 秒 About Me 短视频）\n• 面试：选择性面试",
+        "portfolioTag": "强制要求",
+        "ielts": "硬性最低总分 7.5（强烈偏好听说读写四项均 ≥ 7.5！）\n• 在家考：学校接受 IELTS Online",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 可抵 2 年外语要求\n• 数学：✅ 满足数学高阶深度\n• 平面(9GC0) + 摄影(9PY0)：✅ 均作为设计学院高度认可的艺术选修计入",
+        "notes": "全球交互设计殿堂级项目，与 CMU 计算机学院共建 IDeATe 网络（可直接辅修 Game Design、Animation & Special Effects、Physical Computing）。最大硬门槛是雅思 7.5（小分偏好 7.5）及高中 4 年英语成绩单。"
+      },
+      {
+        "id": "us-nyu-tisch",
+        "tier": "冲",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "美国",
+        "school": "纽约大学\nNew York University (NYU)",
+        "qs2026": "#55",
+        "qsNum": 55,
+        "city": "纽约 (New York)",
+        "duration": "4年",
+        "major": "BFA in Interactive Media Arts (IMA) / BFA in Game Design (Tisch)\n交互媒体艺术学士 / 游戏设计艺术学士（帝势艺术学院）",
+        "directions": ["交互媒体/UX", "游戏设计"],
+        "alevel": "实际录取水平：学术与 Tisch 作品集各占约 50% 权重，获录者 A-Level 通常达 AAA–A*AA（NYU 已官宣延续 Test-Optional & Test-Flexible 至 2028 秋季，可用 3 门 A-Level 预估分直接满足标化要求，免考 SAT）。",
+        "prereq": "• 无特定 A-Level 科目硬锁，但美本通用建议 G9–12 校内成绩单保留英语及 IGCSE 科学人文基础广度",
+        "portfolio": "• 作品集：强制要求（经 Slate 提交）：\n  - Game Design：1 个完整核心创意项目（电子游戏/桌游/代码/视觉设计均可）+ 游戏评论短文\n  - IMA：创意探索/硬件交互/编程/新媒体作品集 + 项目提案\n• 面试：一般无强制面试",
+        "portfolioTag": "强制要求",
+        "ielts": "无硬性最低线，实际录取强烈建议总分 7.5+\n• 在家考：❌ 不接受 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入毕业学分（学术权重偏低）\n• 数学：✅ 计入核心科（契合 IMA 创意编程与游戏逻辑）\n• 平面(9GC0) + 摄影(9PY0)：✅ Tisch 艺术学院完全接纳双工作室艺术背景，且 A-Level 大考高分可换大学学分",
+        "notes": "与孩子“交互媒体 + 游戏设计 + 数学 + 视觉摄影”画像契合度极高的美国顶尖综合大学（QS #55），若有强烈意向可利用 ED1（11月1日）/ ED2（1月1日）大幅提升录取率。"
+      },
+      {
+        "id": "us-usc-games",
+        "tier": "冲",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "美国",
+        "school": "南加州大学\nUniversity of Southern California (USC)",
+        "qs2026": "#146（全美游戏设计 #1）",
+        "qsNum": 146,
+        "city": "洛杉矶 (Los Angeles)",
+        "duration": "4年",
+        "major": "BFA in Game Development and Interactive Design / BFA in Game Art / BA Media Arts + Practice (SCA) / BFA Design (Roski)\n游戏开发与交互设计艺术学士 / 游戏艺术学士 / 媒体艺术与实践文学士 / 设计艺术学士",
+        "directions": ["交互媒体/UX", "游戏设计", "平面/视觉传达"],
+        "alevel": "实际录取水平：SCA 电影艺术学院游戏系录取率极低（<5%），获录者通常达 AAA–A*A*A + 顶尖游戏/交互作品集（Test-Optional 免交 SAT；A-Level 达 B 及以上最高可换 32 个 USC 学分）。",
+        "prereq": "• 无 A-Level 必选硬锁，要求 G9–11 (IGCSE) 具备均衡的英语、数学、科学、社科背景",
+        "portfolio": "• 作品集：强制要求（SlideRoom 提交创意声明、游戏/交互媒体作品及命题文书；12月1日为奖学金优先截止，1月10日 RD 截止）\n• 面试：SCA 入围者有院系选择性面试",
+        "portfolioTag": "强制要求",
+        "ielts": "建议总分 7.0+（达 7.0 可豁免入学英语分班考试 ISE）\n• 在家考：学校接受 IELTS Online（仍建议考线下）",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入但学术锐度加成小\n• 数学：✅ 计入（对游戏开发逻辑极关键）\n• 平面(9GC0) + 摄影(9PY0)：✅ 完全认可且每门高分均可换算 USC 学分",
+        "notes": "虽综合 QS 排 #146，但 USC Games 常年蝉联北美游戏设计榜首（原 BA Interactive Entertainment 已升级细分为 Game Development & Interactive Design 与 Game Art 两个 BFA 学位），游戏方向必看标杆。"
+      },
+      {
+        "id": "uk-ual-csm",
+        "tier": "冲",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "伦敦艺术大学 — 中央圣马丁学院\nUAL – Central Saint Martins (CSM)",
+        "qs2026": "不参与综合排名（QS艺术设计学科 #2）",
+        "qsNum": 901,
+        "city": "伦敦 (King's Cross)",
+        "duration": "3年（可选第4年 DPS 行业实习/创意计算文凭）",
+        "major": "BA (Hons) Graphic Communication Design (W215)\n平面传播设计（荣誉）文学士",
+        "directions": ["平面/视觉传达", "交互媒体/UX"],
+        "alevel": "实际直录水平：绝大多数获录生读过 1 年艺术预科（Foundation Diploma）；极少数高中 A-Level 免预科直录生实际常达 ABB–AAB+ 且作品集已达预科实验深度（官网最低门槛仅写 2 门 CC + 3 门 GCSE 4/C，切勿被低分门槛误导！）。",
+        "prereq": "• 仅要求至少 2 门 A-Level（偏好艺术、艺术设计或 D&T）+ 3 门 GCSE 达 4/C",
+        "portfolio": "• 作品集：强制且决定生死（UCAS 后经 PebblePad 上传约 3–5 个深度项目/约 25 页，极度看重大量调研手稿 Sketchbook、试错迭代与批判性社会议题，反感套模板商业成品）\n• 面试：作品集初筛通过后进行 15–20 分钟 Teams 网面（严禁面试中使用 AI 工具）",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（单项 ≥ 5.5）\n• 在家考：❌ 中国大陆需学生签证者【不接受】IELTS Online（UAL 明文规定需签证者须考线下考点，建议直接考线下 IELTS for UKVI Academic）",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入 UCAS 分（不能免雅思）\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 均独立计入（DfE 折扣代码分别为 3550 与 3570，且 CSM 仅需 2 门 AL，完全无重叠扣减问题）",
+        "notes": "若 2028 直申 CSM 本科未中，常规路径是同步在 UAL 官网直申 1 年制 UAL Foundation Diploma in Art and Design 作为过渡跳板（故雅思强烈建议一步到位考线下 UKVI 学术类以兼容预科签证）。"
+      },
+      {
+        "id": "uk-kcl-cmci",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "伦敦大学国王学院\nKing's College London (KCL)",
+        "qs2026": "#31",
+        "qsNum": 31,
+        "city": "伦敦 (Strand)",
+        "duration": "3年",
+        "major": "BA Culture, Media & Creative Industries (P300)\n文化、媒体与创意产业文学士",
+        "directions": ["跨学科/创新媒体"],
+        "alevel": "典型条件：AAA（Contextual 为 ABB）。\n【官网仅公布典型条件，无公开实际分布】（官方统计 2024 季中国大陆籍 329 申发 260 份 offer，发 offer 率高达 79.0%，最终入学 38 人）。",
+        "prereq": "• 必含 1 门写作类（Essay-based）或创意类（Creative-based）科目——KCL 官网在 P300 创意类清单中【明文点名包含 Graphic Communication 与 Photography】！\n• 无特定 GCSE 硬门槛",
+        "portfolio": "• 作品集：不需要（也不审阅）\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 7.0（单项 ≥ 6.5，KCL Band B）\n• 在家考：学校接受 IELTS Online（官网明文含学生签证直录）\n• 单科重考 (OSR)：不接受",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 明确计入（KCL 官网明文：所有现代外语 A-Level 无论是否为母语均可同等用于录取）\n• 数学：✅ 计入\n• 平面(9GC0)：✅ 计入且满足必选创意科目要求\n• 摄影(9PY0)：✅ 计入（因中文+数学+平面已凑齐 3 门不同学科，完全规避双艺术同科合并风险）",
+        "notes": "偏向创意产业政策、文化研究与媒体策划（纯理论无实践设计课），对中国学生极其友好（offer 率近八成），只要预估分能上 AAA 且考出雅思 7.0(6.5) 便极稳；若预估 AAB 则报下方的 KCL P390。"
+      },
+      {
+        "id": "uk-kcl-dmc",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "英国",
+        "school": "伦敦大学国王学院\nKing's College London (KCL)",
+        "qs2026": "#31",
+        "qsNum": 31,
+        "city": "伦敦 (Strand)",
+        "duration": "3年",
+        "major": "BA Digital Media & Culture (P390)\n数字媒体与文化文学士（数字人文系，含数字交互、游戏文化、数据可视化与社交媒体实践）",
+        "directions": ["交互媒体/UX", "游戏设计", "跨学科/创新媒体"],
+        "alevel": "典型条件：AAB（Contextual 为 BBB）。\n【官网仅公布典型条件，无公开实际分布】（官方统计 2024 季中国大陆籍 489 申发 313 份 offer，offer 率 64.0%，最终入学 47 人）。",
+        "prereq": "• 无强制必选科目；偏好含 Art & Design、传媒等任一门（平面/摄影已满足）\n• 无特定 GCSE 硬门槛",
+        "portfolio": "• 作品集：不需要\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 7.0（单项 ≥ 6.5，KCL Band B）\n• 在家考：学校接受 IELTS Online\n• 单科重考 (OSR)：不接受",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 明确计入\n• 数学：✅ 计入\n• 平面(9GC0)：✅ 计入且契合偏好科目\n• 摄影(9PY0)：✅ 辅助（靠中文+数学+平面已稳满 3 门）",
+        "notes": "强烈建议补充进 KCL 选单！比 CMCI (P300) 低一档成绩要求（AAB vs AAA），且课程更聚焦数字媒体技术、网络游戏文化与 Web 实践，对“交互+数学+艺术”背景更贴合。"
+      },
+      {
+        "id": "uk-edinburgh-gd",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "英国",
+        "school": "爱丁堡大学（爱丁堡艺术学院）\nUniversity of Edinburgh (ECA)",
+        "qs2026": "#34",
+        "qsNum": 34,
+        "city": "爱丁堡 (Edinburgh)",
+        "duration": "4年（苏格兰荣誉学士制）",
+        "major": "BA (Hons) Graphic Design (W210)\n平面设计（荣誉）文学士",
+        "directions": ["平面/视觉传达", "交互媒体/UX"],
+        "alevel": "典型条件：ABB。\n【官网仅公布典型条件，无公开实际分布】（官方统计 ECA 设计与技术选拔组海外生 2025 季 1194 申发 499 份 offer [42%]，2026 季 1251 申发 832 份 offer [67%]）。",
+        "prereq": "• A-Level：无特定必选科目\n• GCSE：英语须达 C/4（若无 GCSE 英语，可直接用雅思 6.5[5.5] 替代），不卡 GCSE 数学",
+        "portfolio": "• 作品集：强制要求（每年 12月初至 1月下旬在爱大系统上传 1 份 ≤20 页 PDF 作品集，按调研、过程、媒介实验、精选成品 4 个维度各最多 5 页评分）\n• 面试：无面试",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.5（单项 ≥ 5.5）\n• 在家考：学校接受 IELTS Academic Online（明文含学生签证）\n• 单科重考 (OSR)：不接受",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 明确计入（官网 Approved Subjects 明文接受母语 A-Level）\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 【官方明文双认】爱大官网特别注明：非艺术学位仅认 1 个 Art & Design 分支，但【申请艺术与设计学位（含 W210）允许同时计入多个 Art & Design 分支】！四门全计无死角！",
+        "notes": "【英国 QS 前 35 最完美增量推荐】兼具顶级综合大学光环（QS #34）与老牌艺术学院工作室培养，且官网白纸黑字同时认可“母语中文 + 平面 + 摄影”，雅思仅需 6.5(5.5)，海外生 offer 率过半，必申核心稳妥校！"
+      },
+      {
+        "id": "uk-bristol-dwi",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "布里斯托大学\nUniversity of Bristol",
+        "qs2026": "#51",
+        "qsNum": 51,
+        "city": "布里斯托 (Temple Quarter)",
+        "duration": "4年（MSci 本硕连读；2027 无 3 年制学士通道）",
+        "major": "MSci Design with Innovation (J100)\n设计与创新本硕连读理学硕士",
+        "directions": ["交互媒体/UX", "跨学科/创新媒体"],
+        "alevel": "典型条件：AAB（Contextual 为 BBB）。\n【官网仅公布典型条件，无公开实际分布】（2027 官方录取大纲明文按 80% A-Level + 20% GCSE 纯分数量化排队，通常不看文书）。",
+        "prereq": "• 无特定 A-Level 或 GCSE 科目必选要求（若无 GCSE 成绩则折算 16 岁起高中平时成绩占 20%）",
+        "portfolio": "• 作品集：不需要（也不审阅）\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 7.0（写作 ≥ 7.0，其余单项 ≥ 6.5，Profile B）\n• 在家考：学校接受 IELTS Academic Online\n• 单科重考 (OSR)：接受（同一成绩单 TRF 内）",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 明确计入（官网明文：母语 A-Level 与其他科目完全同等对待）\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 【官方明文双认】布大官网明文规定：“最多可接受 2 门 Art & Design A-Level 搭配至少 1 门非艺术 A-Level”——四门任意取 3 门均 100% 合规！",
+        "notes": "1. 对当前四门选科规则最友好的英国名校之一，纯拼成绩免作品集；\n2. 唯一硬骨头在英语：本科 Profile B 要求【雅思写作单科 7.0】（可利用布大接受 One Skill Retake 政策刷写作单科，或配语言班）。"
+      },
+      {
+        "id": "hk-polyu-design",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "中国香港",
+        "school": "香港理工大学\nThe Hong Kong Polytechnic University (PolyU)",
+        "qs2026": "#54（QS艺术设计学科 #24）",
+        "qsNum": 54,
+        "city": "香港",
+        "duration": "4年（大一通识后分流 9 大专业方向）",
+        "major": "BA (Hons) Scheme in Design (JS3569)\n设计学（荣誉）文学士组合课程（含交互设计 Interaction、沉浸式媒体及游戏设计 Immersive Media & Game、信息设计 Information、广告设计等 9 方向）",
+        "directions": ["交互媒体/UX", "游戏设计", "平面/视觉传达"],
+        "alevel": "实际录取水平：Non-JUPAS 实际获录常在 ABB–AAA + 优质作品集与面试（官方公布往届成功申请者基准为 3 门达 BBB；官网最低门槛为 3 门及格；入学奖学金需 A*AA–3A* 不含中文）。",
+        "prereq": "• 文理兼收，无物理或特定理科先修锁（还可辅修 AI 与数据分析 AIDA 第二主修）",
+        "portfolio": "• 作品集：强制核心（未交作品集直接不审！要求 A3 横版 PDF、20–30 页、<20MB、全英文，含封面、约 200 词个人陈述及 5–10 个最佳项目，至少 1 个展示完整草图推导过程）\n• 面试：入围者进行 15 分钟个人面试",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（单次考出，无单项最低线）\n• 在家考：❌ 明确不接受 IELTS Online / Indicator\n• 单科重考 (OSR)：明确不接受",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：⚠️ 基础门槛未禁，但评定奖学金明确剔除中文；因已有另外 3 门非中文科目，不受影响\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 高度契合理大设计学院审核偏好（建议提前发邮件给 PolyU SD 备案两门分支代码 9GC0+9PY0，叠加中文第 4 门双保险）",
+        "notes": "香港设计学科第一名校（QS 艺术设计全球 #24）！2026/27 最新大类含原多媒体升级而来的「Immersive Media and Game Design（沉浸式媒体及游戏设计）」、「Interaction Design（交互设计）」与「Information Design（信息设计）」，完美全覆盖孩子三大兴趣方向！"
+      },
+      {
+        "id": "hk-cityu-scm",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "中国香港",
+        "school": "香港城市大学\nCity University of Hong Kong (CityUHK)",
+        "qs2026": "#63",
+        "qsNum": 63,
+        "city": "香港",
+        "duration": "4年",
+        "major": "School of Creative Media: BA Creative Media (1042) / BSc Creative Media (1043) / BAS New Media (1044)\n创意媒体学院：创意媒体文学士 / 创意媒体理学士（与计算机系合办） / 新媒体文理学士",
+        "directions": ["交互媒体/UX", "游戏设计", "跨学科/创新媒体"],
+        "alevel": "实际录取水平：Non-JUPAS 搭配作品集实际获录常在 BBB–AAB/AAA（官网最低门槛仅写 3 门 EEE，切勿按 EEE 估分；奖学金需 AAA–3A*）。",
+        "prereq": "• 无死板科目锁；其中 BSc Creative Media (1043) 与 BAS New Media (1044) 极青睐有 A-Level 数学背景的学生（孩子已修数学，优势明显！）",
+        "portfolio": "• 作品集：强烈建议提交（Non-JUPAS 实操必交，通过 SCM 独立系统上传摄影、平面多媒体、游戏原型或交互编程作品）\n• 面试：入围者参加网面或创意评估",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.5（单次考出，高于理大/科大的 6.0！或 IGCSE 英语达 C/4）\n• 在家考：❌ 明确不接受 IELTS Online\n• 单科重考 (OSR)：不接受",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 通用门槛未排除（且自身已具 3 门非中文 AL）\n• 数学：✅ 计入（申 BSc 1043 计算机游戏/交互方向王牌加分项）\n• 平面(9GC0) + 摄影(9PY0)：✅ 计入且作品集直接对应 SCM 摄影、动画、游戏与交互艺术方向",
+        "notes": "全港与当前选科（数学 + 平面 + 摄影）最严丝合缝的学院！亚洲新媒体与电子游戏艺术重镇，可同时兼报大类 1041 或直报 BSc 1043 / BA 1042。"
+      },
+      {
+        "id": "uk-warwick-mci",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "华威大学\nUniversity of Warwick",
+        "qs2026": "#74",
+        "qsNum": 74,
+        "city": "考文垂 (Coventry)",
+        "duration": "3年（含大二大三行业实习模块）",
+        "major": "BA Media and Creative Industries (P301)\n媒体与创意产业文学士",
+        "directions": ["跨学科/创新媒体"],
+        "alevel": "典型条件：AAB（Contextual 为 BBB；不因第 4 门 AL 或 EPQ 降分）。\n【官网仅公布典型条件，无公开实际分布】。",
+        "prereq": "• A-Level：无特定科目限制，但全部 3 门必须在常规两年周期内同批完成（切勿高一提前结算中文！）\n• GCSE：英语语言与数学均须达 4 / C（或同等学历）",
+        "portfolio": "• 作品集：强制要求（UCAS 后邮件通知提交：含个人创意作品 + 一段录制视频 + 一道命题书面回答）\n• 面试：无面试",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.5（单项 ≥ 6.0，Warwick Band B）\n• 在家考：❌ 不接受（本科认可清单不含 IELTS Online，须线下考）\n• 单科重考 (OSR)：不接受",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 明确计入（华威 FAQ 2026年11月更新明文：母语 A-Level 只要在常规两年周期内同步修读即同等认可！）\n• 数学：✅ 计入\n• 平面(9GC0)：✅ 计入\n• 摄影(9PY0)：⚠️ 华威提醒避免课程高度重叠科目，故以「数学+中文+平面」作为主申 3 门即可稳妥过关",
+        "notes": "小班制精品课程（媒体实践+创意产业管理结合），必须注意两点：① 中文 A-Level 不能提前一年单独考完 cash-in，须与另外几门在 2028 年夏同季结算；② 雅思必须线下考。"
+      },
+      {
+        "id": "uk-ual-lcc-ixd",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "伦敦艺术大学 — 伦敦传媒学院\nUAL – London College of Communication (LCC)",
+        "qs2026": "不参与综合排名（QS艺术设计学科 #2）",
+        "qsNum": 902,
+        "city": "伦敦 (Elephant & Castle)",
+        "duration": "3年（可选第4年 DPS 实习/创意计算文凭）",
+        "major": "BA (Hons) Interaction Design (W281，2026/27 新合并 UX 与交互艺术) / BA (Hons) Graphic and Media Design (W212)\n交互设计（荣誉）文学士 / 平面与媒体设计（荣誉）文学士",
+        "directions": ["交互媒体/UX", "平面/视觉传达"],
+        "alevel": "实际直录水平：LCC 对高中 A-Level 直申生极其友好（免读预科比例远高于 CSM），实际获录常在 BCC–ABB + 扎实作品集（官网最低门槛为 80 UCAS 分，约 CDD/CC + 3 门 GCSE 4/C）。",
+        "prereq": "• 偏好含艺术设计、计算机、传媒、数学等科目（当前四科高度契合）",
+        "portfolio": "• 作品集：强制核心（PebblePad 提交约 20–25 页，W281 看重 UI/UX、实体-数字交互原型与服务设计流程；W212 看重字体排印、品牌与跨媒介视觉传达）\n• 面试：多数凭作品集直接发 offer，部分候选人安排 Teams 网面",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（单项 ≥ 5.5）\n• 在家考：❌ 需英国学生签证者不接受 IELTS Online（请考线下 IELTS for UKVI Academic）",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入 UCAS Tariff 总分\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 两门均全额独立累加 UCAS 分（即使不算中文，单靠后 3 门考出 BCC 即达 104 分，远超 80 分门槛）",
+        "notes": "【2026/27 重大变动核实】LCC 原 BA User Experience Design 与 BA Interaction Design Arts 均已停招关闭，正式合并升级为全新的 BA (Hons) Interaction Design (W281)！选校表请更新为此代码。"
+      },
+      {
+        "id": "uk-ual-lcc-games",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "伦敦艺术大学 — 伦敦传媒学院\nUAL – London College of Communication (LCC)",
+        "qs2026": "不参与综合排名（QS艺术设计学科 #2）",
+        "qsNum": 902,
+        "city": "伦敦 (Elephant & Castle)",
+        "duration": "3年（可选第4年 DPS 实习/创意计算文凭）",
+        "major": "BA (Hons) Games Design (I600)（另有 BA Games Art 可选）\n游戏设计（荣誉）文学士",
+        "directions": ["游戏设计"],
+        "alevel": "实际直录水平：高中 A-Level 免预科直录主流，实际获录常在 BCC–ABB + 游戏原型作品集（官网最低门槛为 104 UCAS 分，即 3 门 BCC，高于 LCC 平面/交互的 80 分）。",
+        "prereq": "• 欢迎艺术设计、数学、IT、传媒组合（数学+平面+摄影非常契合关卡逻辑与视觉叙事）",
+        "portfolio": "• 作品集：强制核心（PebblePad 上传游戏机制设计、桌游/数字游戏可玩原型截图或视频、世界观设定与迭代测试记录）\n• 面试：选择性 Teams 网面",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（单项 ≥ 5.5）\n• 在家考：❌ 需学生签证者不接受 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入 UCAS 分\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 全额独立计入 UCAS 分",
+        "notes": "伦敦游戏设计就业资源极佳的专门项目，若偏机制与原型选 Games Design (I600)，若偏角色/环境视觉美术则可选同院的 BA (Hons) Games Art。"
+      },
+      {
+        "id": "uk-goldsmiths-design",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "伦敦大学金史密斯学院\nGoldsmiths, University of London",
+        "qs2026": "#711–720（QS艺术设计学科 #26）",
+        "qsNum": 715,
+        "city": "伦敦 (New Cross)",
+        "duration": "3年（可选第4年实习年）",
+        "major": "BA (Hons) Design (W200)（同校另有 BSc Digital Arts Computing 可备选）\n设计学（荣誉）文学士",
+        "directions": ["交互媒体/UX", "平面/视觉传达", "跨学科/创新媒体"],
+        "alevel": "实际直录水平：A-Level 免预科直申完全畅通，作品集有思辨性者实际常在 CCC–BBB 获录（官网典型条件为 BBB，官方公布录取区间 BBB–CCC）。",
+        "prereq": "• 无特定 A-Level 科目要求（若申同校偏编程的 BSc Digital Arts Computing 则需 GCSE 数学达 B/6，孩子有 AL 数学完全覆盖）",
+        "portfolio": "• 作品集：强制要求（UCAS 后邮件链接上传最多 12 件作品，格式支持 PDF/JPG/MOV/MP3，重过程思考、社会观察与动手实验，忌纯炫技成品）\n• 面试：入围国际生须参加 Teams 网面（含简短预备问题与作品集交流）",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（写作须 ≥ 6.0，其余单项 ≥ 5.5）\n• 在家考：❌ 明确不接受 IELTS Online\n• 单科重考 (OSR)：接受 UKVI 合规线下单科重考",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：⚠️ 即使部分审阅人弱化母语，其余 3 门已足够\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 两门均作为独立 A-Level 认可",
+        "notes": "英国著名的“去学科边界（Post-disciplinary）”先锋设计系（QS 艺术设计全球 #26），融合传达、交互、系统与批判性设计；注意雅思写作单项要到 6.0。"
+      },
+      {
+        "id": "us-parsons-dt",
+        "tier": "稳",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "美国",
+        "school": "帕森斯设计学院（新学院）\nParsons School of Design (The New School)",
+        "qs2026": "#801–850（QS艺术设计学科 #3 / 全美 #1）",
+        "qsNum": 825,
+        "city": "纽约 (New York)",
+        "duration": "4年",
+        "major": "BFA in Design and Technology / BFA in Communication Design\n设计与技术艺术学士（游戏设计、交互媒体与创意编程） / 传达设计艺术学士（平面与UIUX）",
+        "directions": ["交互媒体/UX", "游戏设计", "平面/视觉传达"],
+        "alevel": "实际录取水平：以作品集与文书为核心，A-Level 实际常在 BBB–AAA 获录且大概率获高额奖学金（Test-Optional 免 SAT；A-Level 达 B 及以上最高可折抵 30 个本科学分）。",
+        "prereq": "• 无特定科目限制，双艺术 A-Level 反而可直接换算专业选修学分",
+        "portfolio": "• 作品集：强制要求（SlideRoom 提交 8–12 件原创视觉/交互/动态媒体作品）\n• 面试：一般无强制面试",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 7.0\n• 在家考：❌ 不接受 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文、数学、平面(9GC0)、摄影(9PY0)：✅ 四门全部认可，无双艺术重叠惩罚",
+        "notes": "作为对标伦艺 UAL 的美国顶级设计名校补充（QS 艺术设计全球第 3），若考虑纽约就业与交互/游戏专项培养，录取确定性远高于 UCLA/CMU/USC。"
+      },
+      {
+        "id": "au-unimelb-bdes",
+        "tier": "保",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "澳大利亚",
+        "school": "墨尔本大学\nThe University of Melbourne",
+        "qs2026": "#19",
+        "qsNum": 19,
+        "city": "墨尔本 (Melbourne)",
+        "duration": "3年（2月 / 7月双季入学）",
+        "major": "Bachelor of Design（可选 User Experience Design + Graphic Design / Digital Technologies 单/双主修）\n设计学学士（用户体验设计 UX / 平面设计 / 数字技术，支持双主修组合！）",
+        "directions": ["交互媒体/UX", "平面/视觉传达"],
+        "alevel": "实际录取水平（官方保证录取线 Guaranteed Entry）：最佳 3 门 A2 总分达 10 分（即 BCC，换算规则 A*=6, A=5, B=4, C=3）且语言达标即保证录取！",
+        "prereq": "• 英语先修：通过雅思 6.5(6.0) 即可满足\n• 数学先修：选 UX Design、Graphic Design、Digital Technologies 均无需数学先修；若搭配 Computing 软件方向则需数学（孩子已修数学全解锁！）",
+        "portfolio": "• 作品集：不需要！\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 6.5（单项 ≥ 6.0）\n• 在家考：❌ 澳洲高校与澳洲内政部 500 学签均【严禁】任何在家考（必须考线下 IELTS Academic）",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入（无母语歧视）\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 即使只取其中最高 1 门艺术搭配中文+数学，仅需考出 BCC（10分）即触发官方保证录取",
+        "notes": "【QS 前 20 顶级真·保底神校】可在同一个 3 年学位里同时修读「UX 交互设计 + 平面设计」双主修，BCC 免作品集保录！注意入学时间为 2029 年 2 月（或提前考完申 7 月），仅半年的自然衔接期。"
+      },
+      {
+        "id": "au-unsw-bdes",
+        "tier": "保",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "澳大利亚",
+        "school": "新南威尔士大学\nUNSW Sydney",
+        "qs2026": "#20",
+        "qsNum": 20,
+        "city": "悉尼 (Sydney)",
+        "duration": "3年（B Design） / 4年（B Design / Media 双学位）；每年 2月/5月/9月 三季入学",
+        "major": "Bachelor of Design (4802) / Bachelor of Design / Media (4816)\n设计学士（含交互 UX、视觉传达、3D 可视化与计算设计） / 设计与传媒双学士",
+        "directions": ["交互媒体/UX", "游戏设计", "平面/视觉传达"],
+        "alevel": "实际录取水平（达标即录制）：同一学年最佳 2、3 或 4 门 A2 总分达 10.0 分稳录（3 门 BCC=10 分，4 门 CCCD=11 分，甚至 2 门 AA=10 分即可达标！）。",
+        "prereq": "• 无任何 A-Level 科目先修限制",
+        "portfolio": "• 作品集：国际生直录不需要作品集\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "B Design 总分 6.5（单项 ≥ 6.0）；双学位部分传媒流向需 7.0（单项 ≥ 6.0）\n• 在家考：❌ 澳洲学校及 500 签证严禁 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文、数学、平面(9GC0)、摄影(9PY0)：✅ 全部认可（即便艺术只算 1 门，3 门凑满 10 分极易达成）",
+        "notes": "【零间隔年无缝衔接王牌保底】UNSW 独有【9 月 Term 3 入学季】！2028 年 8 月中旬出 A-Level 实考成绩后，可无缝直入 2028 年 9 月本科大一，与英美港秋季入学完全同步不耽误半年！"
+      },
+      {
+        "id": "au-usyd-ixd",
+        "tier": "保",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "澳大利亚",
+        "school": "悉尼大学\nThe University of Sydney",
+        "qs2026": "#25",
+        "qsNum": 25,
+        "city": "悉尼 (Sydney)",
+        "duration": "3年（可选第4年 Honours；2月 / 8月双季入学）",
+        "major": "Bachelor of Design (Interaction Design) (CRICOS 108334C)\n设计学士（交互设计，原 B Design Computing 升级更名）",
+        "directions": ["交互媒体/UX", "游戏设计"],
+        "alevel": "实际录取水平（达标即录制，2027 官方指南 p.60）：总分 12 分稳录（3 门体系为 BBB 或 ABC=12分；4 门体系下仅需 CCCC=12分 或 BBCD=13分！）。",
+        "prereq": "• Assumed Knowledge（建议背景非硬锁）：高级数学（孩子的 A-Level 数学已完美覆盖）",
+        "portfolio": "• 作品集：达到 12 分免交作品集（若差一点分数可走 Portfolio Pathway 最高加 5 分）\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 7.0（单项 ≥ 6.0，注意总分比悉大常规 6.5 高半档！）\n• 在家考：❌ 明确不接受 IELTS Online（且澳洲 500 学签禁令）",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 全额计分（无母语扣分）\n• 数学：✅ 全额计分\n• 平面(9GC0) + 摄影(9PY0)：✅ 即使评审员将双艺术折算为 1 门按 3 门计分，中文+数学+艺术考出 BBB（12分）即稳录；若 4 门全计仅需 CCCC",
+        "notes": "原单优质保底校！建筑设计与规划学院王牌交互项目，还可从悉大 Shared Pool 跨选游戏开发或数字媒体第二主修；注意 2028 年 8 月中旬出分赶当年 8 月初 S2 略紧，通常入读 2029 年 2 月 S1（仅隔 5 个月），且务必留意雅思总分需 7.0。"
+      },
+      {
+        "id": "au-usyd-bva",
+        "tier": "保",
+        "fitStatus": "资格/选科受限",
+        "source": "原单复核",
+        "region": "澳大利亚",
+        "school": "悉尼大学\nThe University of Sydney",
+        "qs2026": "#25",
+        "qsNum": 25,
+        "city": "悉尼 (Sydney)",
+        "duration": "3年（仅每年 2 月单季入学，无 8 月入学！）",
+        "major": "Bachelor of Visual Arts (CRICOS 008451G，悉尼艺术学院 SCA)\n视觉艺术学士",
+        "directions": ["原单排雷对照"],
+        "alevel": "实际录取水平：总分 11 分（3 门 BBC 或 4 门 CCCD）+ 作品集审核通过即录。",
+        "prereq": "• 无特定科目先修要求",
+        "portfolio": "• 作品集：强制要求（提交最多 10 件原创艺术作品 PDF <10MB + 项目创作阐述）\n• 面试：无面试",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.5（单项 ≥ 6.0）\n• 在家考：❌ 不接受 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文、数学、平面(9GC0)、摄影(9PY0)：✅ 均计分，摄影契合 SCA 摄影媒介工作室",
+        "notes": "【原单方向排雷警告】经核查悉大 2027 课程大纲，B Visual Arts 核心工作室为油画、雕塑、陶瓷、玻璃、首饰、版画、摄影与屏幕艺术——属于典型的【当代纯艺术 Fine Art 学位】，不教商业平面或交互/游戏！与您“不需要纯艺术”要求冲突，建议从主申单剔除，全力保留悉大 B Design (Interaction Design)。"
+      },
+      {
+        "id": "au-monash-design-games",
+        "tier": "保",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "澳大利亚",
+        "school": "蒙纳士大学\nMonash University",
+        "qs2026": "#36",
+        "qsNum": 36,
+        "city": "墨尔本 (Melbourne)",
+        "duration": "3年（2月 / 7月双季入学）",
+        "major": "Bachelor of Design (Communication / Collaborative UX) / Bachelor of IT (Games and Immersive Media)\n设计学士（视觉传达 / 协同交互设计） / 信息技术学士（游戏与沉浸式媒体主修）",
+        "directions": ["交互媒体/UX", "游戏设计", "平面/视觉传达"],
+        "alevel": "实际录取水平（达标即录制）：B Design 仅需 7 分（CDD）；B IT（游戏与沉浸式媒体）需 8–9 分（CCC–BCC）。",
+        "prereq": "• B Design：无科目先修锁\n• B IT (Games)：必含数学（孩子的 A-Level 数学已满足）",
+        "portfolio": "• 作品集：两个学位均不需要作品集！\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 6.5（单项 ≥ 6.0）\n• 在家考：❌ 澳洲 500 学生签证严禁 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文、数学、平面(9GC0)、摄影(9PY0)：✅ 均认可，3 门达 CDD/CCC 即稳保底",
+        "notes": "QS 前 40 极低分安全垫（CDD–BCC 免作品集），无论是纯设计还是偏技术的游戏与沉浸式媒体（VR/AR/Unity）都能兜底。"
+      },
+      {
+        "id": "uk-leeds-gcd",
+        "tier": "保",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "利兹大学\nUniversity of Leeds",
+        "qs2026": "#86",
+        "qsNum": 86,
+        "city": "利兹 (Leeds)",
+        "duration": "3年（可选第4年带薪实习或海外交换）",
+        "major": "BA Graphic and Communication Design (W290)\n平面与传播设计文学士",
+        "directions": ["平面/视觉传达", "交互媒体/UX"],
+        "alevel": "典型条件：ABB（须含 1 门艺术设计或传媒科目；Access to Leeds 为 BBC）。\n【官网仅公布典型条件，无公开实际分布】。",
+        "prereq": "• A-Level：必含 1 门艺术设计类科目（平面/摄影已满足），通常要求同考季考出 3 门\n• GCSE：至少 5 门达 4/C 且必含英语（或同等 IGCSE）",
+        "portfolio": "• 作品集：已修读艺术设计 A-Level 的申请者【免交作品集】（仅无艺术 AL 背景者需补交）\n• 面试：常规 A-Level 申请者无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 6.0（单项 ≥ 5.5）\n• 在家考：❌ 明确不接受（官网写明须在实体考点考试）\n• 单科重考 (OSR)：接受",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入（官网及 2027–28 招生政策无母语排除条款，须同考季考出）\n• 数学：✅ 计入\n• 平面(9GC0)：✅ 满足必选艺术设计科目\n• 摄影(9PY0)：✅ 辅助（靠中文+数学+平面已稳满 3 门独立学科）",
+        "notes": "罗素集团老牌设计强校（QS #86），因孩子已有艺术设计 A-Level 可直接豁免作品集审核，且雅思仅需 6.0(5.5)，属于省心稳健的英本中坚/保底位。"
+      },
+      {
+        "id": "uk-southampton-wsa",
+        "tier": "保",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "英国",
+        "school": "南安普顿大学（温彻斯特艺术学院）\nUniversity of Southampton (WSA)",
+        "qs2026": "#87",
+        "qsNum": 87,
+        "city": "温彻斯特 (Winchester)",
+        "duration": "3年（可选实习年或交换年）",
+        "major": "BA (Hons) Games Design and Art (1L6F) / BA (Hons) Graphic Communication (W211，原 Graphic Arts)\n游戏设计与艺术文学士 / 平面传播文学士",
+        "directions": ["游戏设计", "平面/视觉传达"],
+        "alevel": "典型条件：BBC（Contextual 为 CCC）。\n【官网仅公布典型条件，无公开实际分布】。",
+        "prereq": "• A-Level：无特定必选科目（游戏设计与艺术明确零编程基础可申）\n• GCSE：英语语言与数学均须达 4 / C（或同等国际课程成绩）",
+        "portfolio": "• 作品集：先发有条件 offer 后再提交！（最多 25 页/件，展示草图本、概念设定、故事板、平面摄影实验等推导过程）\n• 面试：应届高中生无面试",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（单项 ≥ 5.5，Band A）\n• 在家考：学校接受 IELTS Online\n• 单科重考 (OSR)：接受",
+        "ieltsOnline": "学校接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 计入（官网无母语排除条款）\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 均认可（且已有中文+数学+平面 3 门独立学科）",
+        "notes": "【替代澳门大学的英本 QS 前 100 真·保底首选】罗素集团成员（QS #87），典型条件仅需 BBC、雅思仅 6.0(5.5)，且先拿有条件 offer 再交作品集，完美覆盖「游戏设计」与「平面传播」两大核心刚需！"
+      },
+      {
+        "id": "au-uts-viscomm-games",
+        "tier": "保",
+        "fitStatus": "直接可申",
+        "source": "新增补充",
+        "region": "澳大利亚",
+        "school": "悉尼科技大学\nUniversity of Technology Sydney (UTS)",
+        "qs2026": "#96",
+        "qsNum": 96,
+        "city": "悉尼 (Sydney)",
+        "duration": "3年（2月 / 7月双季入学）",
+        "major": "Bachelor of Design in Visual Communication (C10308) / Bachelor of Games Development (C10229)\n视觉传达设计学士 / 游戏开发学士",
+        "directions": ["游戏设计", "平面/视觉传达", "交互媒体/UX"],
+        "alevel": "实际录取水平（达标即录制）：最佳 3 门 A2 达 7–10 分稳录（BCC=10 分极为稳妥；若达 12 分 BBB 起可竞争最高 50% 学费减免奖学金）。",
+        "prereq": "• 视传无先修限制；游戏开发建议具备数学基础（已满足）",
+        "portfolio": "• 作品集：分数达标免交作品集（差 5 分以内可补交 6 页 PDF 作品集加分）\n• 面试：无面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "总分 6.5（写作 ≥ 6.0）\n• 在家考：❌ 澳洲 500 签证严禁 IELTS Online",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文、数学、平面(9GC0)、摄影(9PY0)：✅ 均计分",
+        "notes": "澳洲业界实操与就业口碑极强的年轻名校（稳居 QS 前 100 #96），视传与游戏开发工作室设备顶尖，适合作为高性价比澳洲双保险。"
+      },
+      {
+        "id": "uk-kingston-gd",
+        "tier": "保",
+        "fitStatus": "直接可申",
+        "source": "原单复核",
+        "region": "英国",
+        "school": "金斯顿大学（金斯顿艺术学院）\nKingston University",
+        "qs2026": "#660（QS艺术设计学科 #101–150 / 全英平面前十）",
+        "qsNum": 660,
+        "city": "伦敦 (Kingston upon Thames)",
+        "duration": "3年（可选第4年三明治实习）",
+        "major": "BA (Hons) Graphic Design (W210)\n平面设计（荣誉）文学士",
+        "directions": ["平面/视觉传达"],
+        "alevel": "实际直录水平：官方偏好艺术预科（Foundation Distinction），但高中 A-Level 直申凭成熟作品集实际按 120–128 UCAS 分（约 BBB–ABB）录取。",
+        "prereq": "• 偏好包含 Level 3 艺术设计类学分 + 5 门 GCSE 4/C（含英语与数学）",
+        "portfolio": "• 作品集：强制核心（UCAS 后上传 15–20 页 PDF 作品集，可附动态影像链接，重好奇心、提问能力与视觉传达实操）\n• 面试：一般无需面试",
+        "portfolioTag": "强制要求",
+        "ielts": "总分 6.0（单项 ≥ 5.5）\n• 在家考：⚠️ 虽校内列表有线上替代，但涉及英国学生签证及预科衔接强烈建议考线下",
+        "ieltsOnline": "不接受",
+        "chineseCount": "计入",
+        "subjectAudit": "• 中文：✅ 明确计入（金斯顿官网 HHCL 社区与母语政策明文确认母语 A-Level 全额计入 UCAS 分）\n• 数学：✅ 计入\n• 平面(9GC0) + 摄影(9PY0)：✅ 全额累加 UCAS 分且契合艺术背景偏好",
+        "notes": "英国本土平面设计行业口碑极硬的实战派名校（斩获大量 D&AD 铅笔奖），若不执着于综合 QS 排名、看重伦敦设计圈就业可保留作艺术专门保底；若看重回国综合学历认证与排名则优先用南安普顿/利兹/墨大/悉大保底。"
+      },
+      {
+        "id": "mo-um-comm",
+        "tier": "保",
+        "fitStatus": "资格/选科受限",
+        "source": "原单复核",
+        "region": "中国澳门",
+        "school": "澳门大学\nUniversity of Macau (UM)",
+        "qs2026": "#285",
+        "qsNum": 285,
+        "city": "澳门",
+        "duration": "4年",
+        "major": "BSocSc in Communication (Creative Media)（注：澳大设计学院目前仅招硕博，无本科设计专业）\n社会科学学士 — 传播学（创意媒体方向）",
+        "directions": ["原单排雷对照"],
+        "alevel": "❌ 【内地户籍非高考生暂停招录】自 2025/26 学年起（延续至 2026/27–2027/28），澳门大学（及澳科大、澳理工等澳门高校）已正式暂停招收中国内地户籍非高考（A-Level/IB/AP）本科申请人！\n（仅持有港澳台身份证或外国护照者可凭 A-Level 走国际/直接入学通道，最低要求不含中英文的 3 门 CCC，实际约 BBB–ABB）。",
+        "prereq": "• 中国内地户籍考生：必须参加内地应届高考（超一本线/特控线且高考英语 ≥ 110/150）\n• 港澳台/外籍考生：3 门不含中文与英文语言的 A-Level",
+        "portfolio": "• 作品集：传播学无需作品集\n• 面试：部分专业安排面试",
+        "portfolioTag": "免作品集/可选",
+        "ielts": "国际生通道总分 6.0（内地高考生须看高考英语 ≥ 110）\n• 在家考：❌ 不接受",
+        "ieltsOnline": "不接受",
+        "chineseCount": "不计入/弱势",
+        "subjectAudit": "• 若为深圳中国内地户籍（无港澳台身份/外籍护照）：❌ 整个 A-Level 通道已关闭，四门均无法用于报读澳门大学！\n• 若持有香港身份/外籍护照：中文 A-Level 明确排除，剩余「数学+平面+摄影」3 门可申传播学",
+        "notes": "【头号保底排雷】很多旧版留学攻略仍把澳门大学/澳门科技大学列为内地 A-Level 保底校，但自 2025/26 起政策已彻底封堵内地户籍国际课程生！若孩子是内地户籍，请立即将保底位替换为【南安普顿、利兹、墨尔本大学、UNSW、悉尼大学】。"
+      }
+    ];
+
+    let activeTier = "ALL";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fitBadgeHtml(status) {
+      if (status === "直接可申") {
+        return `<span class="inline-block px-2 py-0.5 rounded font-semibold text-xs border border-[var(--success)] text-[var(--success)]">直接可申</span>`;
+      }
+      if (status === "需防重叠/补条件") {
+        return `<span class="inline-block px-2 py-0.5 rounded font-semibold text-xs border border-[var(--warning)] text-[var(--warning)]">需防重叠/补条件</span>`;
+      }
+      return `<span class="inline-block px-2 py-0.5 rounded font-semibold text-xs border border-[var(--error)] text-[var(--error)]">资格/选科受限</span>`;
+    }
+
+    function tierBadgeHtml(tier) {
+      if (tier === "冲") {
+        return `<span class="inline-block px-2.5 py-0.5 rounded font-bold text-xs border border-[var(--error)] text-[var(--error)]">冲</span>`;
+      }
+      if (tier === "稳") {
+        return `<span class="inline-block px-2.5 py-0.5 rounded font-bold text-xs border border-[var(--primary)] text-[var(--primary)]">稳</span>`;
+      }
+      return `<span class="inline-block px-2.5 py-0.5 rounded font-bold text-xs border border-[var(--success)] text-[var(--success)]">保</span>`;
+    }
+
+    function getFilteredSchools() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const region = document.getElementById("filterRegion").value;
+      const direction = document.getElementById("filterDirection").value;
+      const source = document.getElementById("filterSource").value;
+      const fit = document.getElementById("filterFit").value;
+      const chinese = document.getElementById("filterChinese").value;
+      const portfolio = document.getElementById("filterPortfolio").value;
+      const ieltsOnline = document.getElementById("filterIeltsOnline").value;
+      const sortOrder = document.getElementById("sortOrder").value;
+
+      let list = SCHOOLS.filter(item => {
+        if (activeTier !== "ALL" && item.tier !== activeTier) return false;
+        if (region !== "ALL" && item.region !== region) return false;
+        if (direction !== "ALL" && !item.directions.includes(direction)) return false;
+        if (source !== "ALL" && item.source !== source) return false;
+        if (fit !== "ALL" && item.fitStatus !== fit) return false;
+        if (chinese !== "ALL" && item.chineseCount !== chinese) return false;
+        if (portfolio !== "ALL" && item.portfolioTag !== portfolio) return false;
+        if (ieltsOnline !== "ALL" && item.ieltsOnline !== ieltsOnline) return false;
+        if (q) {
+          const hay = [
+            item.school, item.region, item.city, item.qs2026,
+            item.major, item.alevel, item.prereq, item.portfolio,
+            item.ielts, item.subjectAudit, item.notes, item.directions.join(" ")
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tierRank = { "冲": 1, "稳": 2, "保": 3 };
+      if (sortOrder === "qs_asc") {
+        list.sort((a, b) => a.qsNum - b.qsNum);
+      } else if (sortOrder === "region") {
+        list.sort((a, b) => a.region.localeCompare(b.region, "zh-CN") || a.qsNum - b.qsNum);
+      } else {
+        list.sort((a, b) => tierRank[a.tier] - tierRank[b.tier] || a.qsNum - b.qsNum);
+      }
+      return list;
+    }
+
+    function renderRowHtml(item) {
+      const dirPills = item.directions.map(d =>
+        `<span class="inline-block px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs mr-1 mb-1">${escapeHtml(d)}</span>`
+      ).join("");
+      const srcLabel = item.source === "新增补充"
+        ? `<span class="inline-block px-1.5 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] text-xs font-medium">新增补充</span>`
+        : `<span class="inline-block px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] text-xs">原单复核</span>`;
+
+      return `
+        <tr data-id="${item.id}" class="school-row border-b border-[var(--card-border)] hover:bg-[var(--secondary)] transition cursor-pointer align-top">
+          <td class="p-3 sticky-col border-r border-[var(--card-border)] min-w-[190px] max-w-[220px]">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              ${tierBadgeHtml(item.tier)}
+              ${srcLabel}
+            </div>
+            <div class="font-bold text-xs leading-snug pre-line">${escapeHtml(item.school)}</div>
+            <div class="mt-1.5">${fitBadgeHtml(item.fitStatus)}</div>
+          </td>
+          <td class="p-3 min-w-[105px] font-mono text-xs font-semibold">${escapeHtml(item.qs2026)}</td>
+          <td class="p-3 min-w-[115px] text-xs">
+            <div class="font-medium">${escapeHtml(item.region)}</div>
+            <div class="text-[var(--muted-foreground)]">${escapeHtml(item.city)}</div>
+          </td>
+          <td class="p-3 min-w-[120px] text-xs pre-line">${escapeHtml(item.duration)}</td>
+          <td class="p-3 min-w-[240px] max-w-[290px] text-xs">
+            <div class="font-semibold leading-snug pre-line mb-1.5">${escapeHtml(item.major)}</div>
+            <div>${dirPills}</div>
+          </td>
+          <td class="p-3 min-w-[270px] max-w-[320px] text-xs leading-relaxed pre-line">${escapeHtml(item.alevel)}</td>
+          <td class="p-3 min-w-[230px] max-w-[270px] text-xs leading-relaxed pre-line">${escapeHtml(item.prereq)}</td>
+          <td class="p-3 min-w-[250px] max-w-[300px] text-xs leading-relaxed pre-line">${escapeHtml(item.portfolio)}</td>
+          <td class="p-3 min-w-[210px] max-w-[250px] text-xs leading-relaxed pre-line">${escapeHtml(item.ielts)}</td>
+          <td class="p-3 min-w-[290px] max-w-[340px] text-xs leading-relaxed pre-line">${escapeHtml(item.subjectAudit)}</td>
+          <td class="p-3 min-w-[270px] max-w-[320px] text-xs leading-relaxed pre-line">${escapeHtml(item.notes)}</td>
+        </tr>
+      `;
+    }
+
+    function buildTableSection(title, subtitle, rows) {
+      if (!rows.length) return "";
+      return `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 bg-[var(--secondary)]">
+            <div class="font-bold text-sm">${escapeHtml(title)} <span class="font-normal text-xs text-[var(--muted-foreground)]">（共 ${rows.length} 个项目）</span></div>
+            <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(subtitle)}</div>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--secondary)] text-xs font-semibold text-[var(--foreground)]">
+                  <th class="p-3 sticky-col border-r border-[var(--border)]">学校 / 分层 / 适配状态</th>
+                  <th class="p-3">QS 2026</th>
+                  <th class="p-3">所在城市</th>
+                  <th class="p-3">学习年限</th>
+                  <th class="p-3">本科专业中英文名称</th>
+                  <th class="p-3">A-Level 实际录取参考 / 典型条件</th>
+                  <th class="p-3">必含或偏好科目</th>
+                  <th class="p-3">作品集要求与面试安排</th>
+                  <th class="p-3">IELTS 总分/小分与在家考</th>
+                  <th class="p-3">四科（中/数/平/摄）计入核查</th>
+                  <th class="p-3">注意事项与2027最新变动</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(renderRowHtml).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const list = getFilteredSchools();
+      document.getElementById("resultCountText").textContent =
+        `当前显示 ${list.length} / ${SCHOOLS.length} 个本科项目（点击任意行可展开大字详情卡，支持横向滚动查看全部11列）`;
+
+      const container = document.getElementById("tablesContainer");
+      const sortOrder = document.getElementById("sortOrder").value;
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-xs text-[var(--muted-foreground)]">
+            没有匹配当前筛选条件的学校项目，请点击右上角「重置」放宽筛选条件。
+          </div>`;
+        return;
+      }
+
+      if (sortOrder === "tier_qs" && activeTier === "ALL") {
+        const reach = list.filter(x => x.tier === "冲");
+        const match = list.filter(x => x.tier === "稳");
+        const safety = list.filter(x => x.tier === "保");
+        container.innerHTML = [
+          buildTableSection("一、冲刺档（Reach）", "顶尖综合名校 / 严苛作品集神校 / 需补齐附加条件项目", reach),
+          buildTableSection("二、稳妥档（Match）", "与当前四门选科契合度高、录取规则透明的核心主申池", match),
+          buildTableSection("三、保底档（Safety & 原单排雷对照）", "达标即录 QS 前100强校 + 原单受限/纯艺排雷项目对照", safety)
+        ].join("");
+      } else {
+        container.innerHTML = buildTableSection("筛选结果列表", "已按当前选定排序与过滤条件展示", list);
+      }
+
+      document.querySelectorAll(".school-row").forEach(tr => {
+        tr.addEventListener("click", () => openModal(tr.getAttribute("data-id")));
+      });
+    }
+
+    function openModal(id) {
+      const item = SCHOOLS.find(s => s.id === id);
+      if (!item) return;
+      document.getElementById("modalHeader").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          ${tierBadgeHtml(item.tier)}
+          ${fitBadgeHtml(item.fitStatus)}
+          <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(item.region)} · ${escapeHtml(item.city)} · QS 2026: ${escapeHtml(item.qs2026)}</span>
+        </div>
+        <div class="font-bold text-sm sm:text-base pt-1">${escapeHtml(item.school.replace("\n", " / "))}</div>
+        <div class="text-xs font-semibold text-[var(--primary)] pre-line">${escapeHtml(item.major)}</div>
+      `;
+      const fields = [
+        ["学习年限", item.duration],
+        ["A-Level 实际录取参考 vs 官网典型条件", item.alevel],
+        ["必含或偏好科目（含IGCSE/高中选课要求）", item.prereq],
+        ["作品集要求与面试安排", item.portfolio],
+        ["IELTS 总分/小分要求 & 在家考政策", item.ielts],
+        ["四门科目（中文 / 数学 / 平面设计 / 摄影）计入核查", item.subjectAudit],
+        ["关键注意事项与 2027 Entry 变动", item.notes]
+      ];
+      document.getElementById("modalBody").innerHTML = fields.map(([k, v]) => `
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+          <div class="font-bold text-xs text-[var(--muted-foreground)]">${escapeHtml(k)}</div>
+          <div class="text-xs pre-line text-[var(--foreground)]">${escapeHtml(v)}</div>
+        </div>
+      `).join("");
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.add("hidden");
+    });
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") {
+        document.getElementById("detailModal").classList.add("hidden");
+      }
+    });
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.className = "tab-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer";
+        });
+        btn.className = "tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer";
+        document.getElementById("tab-table").classList.toggle("hidden", tab !== "table");
+        document.getElementById("tab-audit").classList.toggle("hidden", tab !== "audit");
+      });
+    });
+
+    // Tier pills
+    document.querySelectorAll(".tier-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTier = btn.getAttribute("data-tier");
+        document.querySelectorAll(".tier-pill").forEach(b => {
+          b.className = "tier-pill px-3 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer";
+        });
+        btn.className = "tier-pill px-3 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer";
+        renderAll();
+      });
+    });
+
+    // Filter listeners
+    ["searchInput", "filterRegion", "filterDirection", "filterSource", "filterFit", "filterChinese", "filterPortfolio", "filterIeltsOnline", "sortOrder"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderAll);
+      document.getElementById(id).addEventListener("change", renderAll);
+    });
+
+    // Mobile filter toggle
+    document.getElementById("toggleFiltersBtn").addEventListener("click", () => {
+      const el = document.getElementById("secondaryFilters");
+      el.classList.toggle("hidden");
+    });
+
+    // Reset button
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      activeTier = "ALL";
+      document.querySelectorAll(".tier-pill").forEach((b, idx) => {
+        b.className = idx === 0
+          ? "tier-pill px-3 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "tier-pill px-3 py-1 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer";
+      });
+      document.getElementById("searchInput").value = "";
+      ["filterRegion", "filterDirection", "filterSource", "filterFit", "filterChinese", "filterPortfolio", "filterIeltsOnline"].forEach(id => {
+        document.getElementById(id).value = "ALL";
+      });
+      document.getElementById("sortOrder").value = "tier_qs";
+      renderAll();
+    });
+
+    // CSV Export
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const list = getFilteredSchools();
+      const cols = [
+        ["分层", x => x.tier],
+        ["当前四科适配状态", x => x.fitStatus],
+        ["名单来源", x => x.source],
+        ["国家/地区", x => x.region],
+        ["学校", x => x.school],
+        ["QS 2026排名", x => x.qs2026],
+        ["所在城市", x => x.city],
+        ["学习年限", x => x.duration],
+        ["本科专业中英文名称", x => x.major],
+        ["细分方向", x => x.directions.join("/")],
+        ["A-Level录取要求", x => x.alevel],
+        ["必含或偏好科目", x => x.prereq],
+        ["作品集与面试", x => x.portfolio],
+        ["IELTS总分小分与在家考", x => x.ielts],
+        ["四科计入核查", x => x.subjectAudit],
+        ["注意事项", x => x.notes]
+      ];
+      const escapeCsv = v => `"${String(v).replace(/"/g, '""')}"`;
+      const headerLine = cols.map(c => escapeCsv(c[0])).join(",");
+      const lines = list.map(row => cols.map(c => escapeCsv(c[1](row))).join(","));
+      const csvContent = "\uFEFF" + [headerLine, ...lines].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "2028海外本科选校对比表_筛选结果.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
